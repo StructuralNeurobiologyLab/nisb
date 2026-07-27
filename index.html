@@ -229,6 +229,20 @@
         text-align: left;
     }
 
+    /* Small credit / links line inside a leaderboard Method cell. */
+    .subm-meta {
+        display: block;
+        margin-top: 0.2rem;
+        font-size: 0.8em;
+        font-weight: 400;
+        line-height: 1.35;
+        color: var(--text-light);
+    }
+
+    .subm-meta a {
+        color: var(--primary);
+    }
+
         pre {
             background: #1e293b;
             color: #e2e8f0;
@@ -538,7 +552,7 @@ skels = pickle.load(open('/local/benchmark/dir/base/train/seed0/skeleton.pkl', '
 <div id="tab3" class="content-wrapper">
     <div class="content">
         <h2>Leaderboard</h2>
-        <p>Our goal is to determine which segmentation pipeline, public or proprietary, performs best in each setting. Initially, we only share the results of
+        <p>Our goal is to determine which segmentation pipeline, public or proprietary, performs best in each setting. The leaderboard shows external submissions alongside
             <a href="https://github.com/StructuralNeurobiologyLab/banis" target="_blank">our baseline BANIS</a>. To participate in the leaderboard with your segmentation pipeline, please contact
             <a href="mailto:franz.rieger@bi.mpg.de">Franz Rieger</a> and
             <a href="mailto:joergen.kornfeld@bi.mpg.de">Joergen Kornfeld</a> (in CC).</p>
@@ -556,7 +570,7 @@ skels = pickle.load(open('/local/benchmark/dir/base/train/seed0/skeleton.pkl', '
             </li>
             <li>No manual post-processing (e.g. fixing merge or split errors based on visual inspection of the test cube) is allowed. We want to assess the quality of fully-automated segmentation. (Automated post-processing such as splitting instances with more than one soma is allowed.)
             </li>
-            <li>Where feasible, teams are encouraged to report the mean and standard deviation of five independent training runs.
+            <li>Where feasible, teams are encouraged to report the mean and 95% confidence interval of five independent training runs.
             </li>
             <li><strong>Submissions:</strong> We accept rolling submissions.
             </li>
@@ -564,7 +578,9 @@ skels = pickle.load(open('/local/benchmark/dir/base/train/seed0/skeleton.pkl', '
         </ol>
 
         <h3>Leaderboard Tables</h3>
-        <p><em>Metrics are reported as Mean ± 95% Confidence Interval.</em></p>
+        <p><em>Metrics are reported as Mean ± 95% Confidence Interval. Entries state their number of
+            independent training runs where it differs from the recommended five; note that a smaller
+            number of runs widens the confidence interval for the same underlying variability.</em></p>
 
         <h4>Base</h4>
         <table>
@@ -572,6 +588,16 @@ skels = pickle.load(open('/local/benchmark/dir/base/train/seed0/skeleton.pkl', '
                 <th>Method</th>
                 <th>NERL (%) ↑</th>
                 <th>VOI ↓</th>
+            </tr>
+            <tr>
+                <td>PyTorch Connectomics
+                    <span class="subm-meta">Donglai Wei &middot; 3 runs<br>
+                        <a href="https://github.com/PytorchConnectomics/pytorch_connectomics/tree/master/tutorials/neuron_nisb"
+                           target="_blank">code</a> &middot;
+                        <a href="https://huggingface.co/pytc/tutorial/tree/main/neuron_nisb"
+                           target="_blank">checkpoint</a></span></td>
+                <td data-pm><span>59.6</span>±<span>1.1</span></td>
+                <td data-pm><span>1.91</span>±<span>0.12</span></td>
             </tr>
             <tr>
                 <td>BANIS-S</td>

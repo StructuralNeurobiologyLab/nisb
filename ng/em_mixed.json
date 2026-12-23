@@ -18,7 +18,7 @@
       "type": "image",
       "source": [
         {
-          "url": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/em_mixed_100_train/image"
+          "url": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/em_mixed/image"
         }
       ],
       "name": "image"
@@ -27,7 +27,7 @@
       "type": "segmentation",
       "source": [
         {
-          "url": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/em_mixed_100_train/seg"
+          "url": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/em_mixed/seg"
         }
       ],
       "name": "seg"

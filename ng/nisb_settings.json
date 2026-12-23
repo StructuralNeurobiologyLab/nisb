@@ -1,4 +1,5 @@
 {
+ "title": "NISB validation cubes: image and ground truth of each setting (NISB100 has the same validation cube as base)",
  "dimensions": {
   "x": [
    9e-09,
@@ -13,179 +14,254 @@
    "m"
   ]
  },
- "layers": [
-  {
-   "type": "image",
-   "source": [
-    {
-     "url": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/em_mixed/image"
-    }
-   ],
-   "name": "base image"
-  },
-  {
-   "type": "segmentation",
-   "source": [
-    {
-     "url": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/em_mixed/seg"
-    }
-   ],
-   "name": "base seg"
-  },
-  {
-   "type": "image",
-   "source": [
-    {
-     "url": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/pos_guidance/image"
-    }
-   ],
-   "name": "pos_guidance image",
-   "visible": false
-  },
-  {
-   "type": "segmentation",
-   "source": [
-    {
-     "url": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/pos_guidance/seg"
-    }
-   ],
-   "name": "pos_guidance seg",
-   "visible": false
-  },
-  {
-   "type": "image",
-   "source": [
-    {
-     "url": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/neg_guidance/image"
-    }
-   ],
-   "name": "neg_guidance image",
-   "visible": false
-  },
-  {
-   "type": "segmentation",
-   "source": [
-    {
-     "url": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/neg_guidance/seg"
-    }
-   ],
-   "name": "neg_guidance seg",
-   "visible": false
-  },
-  {
-   "type": "image",
-   "source": [
-    {
-     "url": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/em_mixed_slice_perturbed/image"
-    }
-   ],
-   "name": "slice_perturbed image",
-   "visible": false
-  },
-  {
-   "type": "segmentation",
-   "source": [
-    {
-     "url": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/em_mixed_slice_perturbed/seg"
-    }
-   ],
-   "name": "slice_perturbed seg",
-   "visible": false
-  },
-  {
-   "type": "image",
-   "source": [
-    {
-     "url": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/em_thick_no_touch/image"
-    }
-   ],
-   "name": "thick_no_touch image",
-   "visible": false
-  },
-  {
-   "type": "segmentation",
-   "source": [
-    {
-     "url": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/em_thick_no_touch/seg"
-    }
-   ],
-   "name": "thick_no_touch seg",
-   "visible": false
-  },
-  {
-   "type": "image",
-   "source": [
-    {
-     "url": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/em_thin_touching/image"
-    }
-   ],
-   "name": "thin_touching image",
-   "visible": false
-  },
-  {
-   "type": "segmentation",
-   "source": [
-    {
-     "url": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/em_thin_touching/seg"
-    }
-   ],
-   "name": "thin_touching seg",
-   "visible": false
-  },
-  {
-   "type": "image",
-   "source": [
-    {
-     "url": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/liconn_mixed/image"
-    }
-   ],
-   "name": "liconn image",
-   "visible": false
-  },
-  {
-   "type": "segmentation",
-   "source": [
-    {
-     "url": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/liconn_mixed/seg"
-    }
-   ],
-   "name": "liconn seg",
-   "visible": false
-  },
-  {
-   "type": "image",
-   "source": [
-    {
-     "url": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/multichannel/image_rgb"
-    }
-   ],
-   "name": "multichannel image",
-   "visible": false,
-   "shader": "void main() {\n  emitRGB(vec3(toNormalized(getDataValue(0)),\n               toNormalized(getDataValue(1)),\n               toNormalized(getDataValue(2))));\n}"
-  },
-  {
-   "type": "segmentation",
-   "source": [
-    {
-     "url": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/multichannel/seg"
-    }
-   ],
-   "name": "multichannel seg",
-   "visible": false
-  }
- ],
- "layout": "4panel",
  "position": [
-  1500,
-  1500,
-  675
+  1500.5,
+  1400.5,
+  810.5
  ],
- "crossSectionScale": 0.25,
- "projectionScale": 320.0,
+ "crossSectionScale": 1.5,
  "projectionOrientation": [
   0.27,
   0.2,
   0.0,
   0.94
- ]
+ ],
+ "projectionScale": 4800,
+ "layers": [
+  {
+   "type": "image",
+   "source": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/em_mixed/image",
+   "name": "base image"
+  },
+  {
+   "type": "segmentation",
+   "source": {
+    "url": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/em_mixed/seg",
+    "subsources": {
+     "default": true,
+     "bounds": true,
+     "mesh": true
+    },
+    "enableDefaultSubsources": false
+   },
+   "name": "base ground truth",
+   "selectedAlpha": 0.5,
+   "notSelectedAlpha": 0.12,
+   "segments": [
+    "133",
+    "179",
+    "127",
+    "354"
+   ]
+  },
+  {
+   "type": "image",
+   "source": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/pos_guidance/image",
+   "name": "pos_guidance image",
+   "visible": false
+  },
+  {
+   "type": "segmentation",
+   "source": {
+    "url": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/pos_guidance/seg",
+    "subsources": {
+     "default": true,
+     "bounds": true,
+     "mesh": true
+    },
+    "enableDefaultSubsources": false
+   },
+   "name": "pos_guidance ground truth",
+   "selectedAlpha": 0.5,
+   "notSelectedAlpha": 0.12,
+   "segments": [
+    "295",
+    "153",
+    "182",
+    "303"
+   ],
+   "visible": false
+  },
+  {
+   "type": "image",
+   "source": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/neg_guidance/image",
+   "name": "neg_guidance image",
+   "visible": false
+  },
+  {
+   "type": "segmentation",
+   "source": {
+    "url": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/neg_guidance/seg",
+    "subsources": {
+     "default": true,
+     "bounds": true,
+     "mesh": true
+    },
+    "enableDefaultSubsources": false
+   },
+   "name": "neg_guidance ground truth",
+   "selectedAlpha": 0.5,
+   "notSelectedAlpha": 0.12,
+   "segments": [
+    "254",
+    "169",
+    "295",
+    "159"
+   ],
+   "visible": false
+  },
+  {
+   "type": "image",
+   "source": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/em_mixed_slice_perturbed/image",
+   "name": "slice_perturbed image",
+   "visible": false
+  },
+  {
+   "type": "segmentation",
+   "source": {
+    "url": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/em_mixed_slice_perturbed/seg",
+    "subsources": {
+     "default": true,
+     "bounds": true,
+     "mesh": true
+    },
+    "enableDefaultSubsources": false
+   },
+   "name": "slice_perturbed ground truth",
+   "selectedAlpha": 0.5,
+   "notSelectedAlpha": 0.12,
+   "segments": [
+    "159",
+    "223",
+    "341",
+    "276"
+   ],
+   "visible": false
+  },
+  {
+   "type": "image",
+   "source": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/em_thick_no_touch/image",
+   "name": "thick+not_touching image",
+   "visible": false
+  },
+  {
+   "type": "segmentation",
+   "source": {
+    "url": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/em_thick_no_touch/seg",
+    "subsources": {
+     "default": true,
+     "bounds": true,
+     "mesh": true
+    },
+    "enableDefaultSubsources": false
+   },
+   "name": "thick+not_touching ground truth",
+   "selectedAlpha": 0.5,
+   "notSelectedAlpha": 0.12,
+   "segments": [
+    "261",
+    "313",
+    "227",
+    "178"
+   ],
+   "visible": false
+  },
+  {
+   "type": "image",
+   "source": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/em_thin_touching/image",
+   "name": "thin+touching image",
+   "visible": false
+  },
+  {
+   "type": "segmentation",
+   "source": {
+    "url": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/em_thin_touching/seg",
+    "subsources": {
+     "default": true,
+     "bounds": true,
+     "mesh": true
+    },
+    "enableDefaultSubsources": false
+   },
+   "name": "thin+touching ground truth",
+   "selectedAlpha": 0.5,
+   "notSelectedAlpha": 0.12,
+   "segments": [
+    "329",
+    "60",
+    "154",
+    "83"
+   ],
+   "visible": false
+  },
+  {
+   "type": "image",
+   "source": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/liconn_val_seed5/image",
+   "name": "liconn image",
+   "visible": false
+  },
+  {
+   "type": "segmentation",
+   "source": {
+    "url": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/liconn_val_seed5/seg",
+    "subsources": {
+     "default": true,
+     "bounds": true,
+     "mesh": true
+    },
+    "enableDefaultSubsources": false
+   },
+   "name": "liconn ground truth",
+   "selectedAlpha": 0.5,
+   "notSelectedAlpha": 0.12,
+   "segments": [
+    "307",
+    "269",
+    "157",
+    "71"
+   ],
+   "visible": false
+  },
+  {
+   "type": "image",
+   "source": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/multichannel/image_8ch",
+   "name": "multichannel image (3 of 8 channels shown, averaged over 2x2x2 voxels)",
+   "shader": "#uicontrol int red slider(min=1, max=8, default=1)\n#uicontrol int green slider(min=1, max=8, default=2)\n#uicontrol int blue slider(min=1, max=8, default=3)\n#uicontrol invlerp contrast(range=[75, 189])\nvoid main() {\n  emitRGB(vec3(contrast(getDataValue(red - 1)), contrast(getDataValue(green - 1)), contrast(getDataValue(blue - 1))));\n}\n",
+   "visible": false
+  },
+  {
+   "type": "image",
+   "source": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/multichannel/image",
+   "name": "multichannel image (channel 1, full resolution)",
+   "visible": false
+  },
+  {
+   "type": "segmentation",
+   "source": {
+    "url": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/multichannel/seg",
+    "subsources": {
+     "default": true,
+     "bounds": true,
+     "mesh": true
+    },
+    "enableDefaultSubsources": false
+   },
+   "name": "multichannel ground truth",
+   "selectedAlpha": 0.5,
+   "notSelectedAlpha": 0.12,
+   "segments": [
+    "63",
+    "205",
+    "258",
+    "211"
+   ],
+   "visible": false
+  }
+ ],
+ "showSlices": false,
+ "showAxisLines": false,
+ "selectedLayer": {
+  "visible": false
+ },
+ "layout": "4panel"
 }

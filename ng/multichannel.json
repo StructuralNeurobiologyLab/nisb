@@ -1,42 +1,71 @@
 {
-  "dimensions": {
-    "x": [
-      9e-09,
-      "m"
-    ],
-    "y": [
-      9e-09,
-      "m"
-    ],
-    "z": [
-      2e-08,
-      "m"
-    ]
-  },
-  "layers": [
-    {
-      "type": "image",
-      "source": [
-        {
-          "url": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/multichannel/image"
-        }
-      ],
-      "name": "image"
-    },
-    {
-      "type": "segmentation",
-      "source": [
-        {
-          "url": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/multichannel/seg"
-        }
-      ],
-      "name": "seg"
-    }
+ "title": "NISB multichannel: validation cube, image and ground truth",
+ "dimensions": {
+  "x": [
+   9e-09,
+   "m"
   ],
-  "layout": "xy",
-  "position": [
-    1500,
-    1500,
-    675
+  "y": [
+   9e-09,
+   "m"
+  ],
+  "z": [
+   2e-08,
+   "m"
   ]
+ },
+ "position": [
+  1500.5,
+  1400.5,
+  810.5
+ ],
+ "crossSectionScale": 4,
+ "projectionOrientation": [
+  0.27,
+  0.2,
+  0.0,
+  0.94
+ ],
+ "projectionScale": 4800,
+ "layers": [
+  {
+   "type": "image",
+   "source": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/multichannel/image_8ch",
+   "name": "multichannel image (3 of 8 channels shown, averaged over 2x2x2 voxels)",
+   "shader": "#uicontrol int red slider(min=1, max=8, default=1)\n#uicontrol int green slider(min=1, max=8, default=2)\n#uicontrol int blue slider(min=1, max=8, default=3)\n#uicontrol invlerp contrast(range=[75, 189])\nvoid main() {\n  emitRGB(vec3(contrast(getDataValue(red - 1)), contrast(getDataValue(green - 1)), contrast(getDataValue(blue - 1))));\n}\n"
+  },
+  {
+   "type": "image",
+   "source": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/multichannel/image",
+   "name": "multichannel image (channel 1, full resolution)",
+   "visible": false
+  },
+  {
+   "type": "segmentation",
+   "source": {
+    "url": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/multichannel/seg",
+    "subsources": {
+     "default": true,
+     "bounds": true,
+     "mesh": true
+    },
+    "enableDefaultSubsources": false
+   },
+   "name": "multichannel ground truth",
+   "selectedAlpha": 0.5,
+   "notSelectedAlpha": 0.12,
+   "segments": [
+    "63",
+    "205",
+    "258",
+    "211"
+   ]
+  }
+ ],
+ "showSlices": false,
+ "showAxisLines": false,
+ "selectedLayer": {
+  "visible": false
+ },
+ "layout": "xy-3d"
 }

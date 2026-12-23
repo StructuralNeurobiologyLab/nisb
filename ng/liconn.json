@@ -1,42 +1,64 @@
 {
-  "dimensions": {
-    "x": [
-      9e-09,
-      "m"
-    ],
-    "y": [
-      9e-09,
-      "m"
-    ],
-    "z": [
-      2e-08,
-      "m"
-    ]
-  },
-  "layers": [
-    {
-      "type": "image",
-      "source": [
-        {
-          "url": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/liconn_mixed/image"
-        }
-      ],
-      "name": "image"
-    },
-    {
-      "type": "segmentation",
-      "source": [
-        {
-          "url": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/liconn_mixed/seg"
-        }
-      ],
-      "name": "seg"
-    }
+ "title": "NISB liconn: validation cube, image and ground truth",
+ "dimensions": {
+  "x": [
+   9e-09,
+   "m"
   ],
-  "layout": "xy",
-  "position": [
-    1500,
-    1500,
-    540
+  "y": [
+   9e-09,
+   "m"
+  ],
+  "z": [
+   1.2000000000000002e-08,
+   "m"
   ]
+ },
+ "position": [
+  1500.5,
+  1400.5,
+  1350.5
+ ],
+ "crossSectionScale": 2,
+ "projectionOrientation": [
+  0.27,
+  0.2,
+  0.0,
+  0.94
+ ],
+ "projectionScale": 4800,
+ "layers": [
+  {
+   "type": "image",
+   "source": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/liconn_val_seed5/image",
+   "name": "liconn image"
+  },
+  {
+   "type": "segmentation",
+   "source": {
+    "url": "precomputed://https://s3.nexus.mpcdf.mpg.de/nisb-ng/ng/liconn_val_seed5/seg",
+    "subsources": {
+     "default": true,
+     "bounds": true,
+     "mesh": true
+    },
+    "enableDefaultSubsources": false
+   },
+   "name": "liconn ground truth",
+   "selectedAlpha": 0.5,
+   "notSelectedAlpha": 0.12,
+   "segments": [
+    "307",
+    "269",
+    "157",
+    "71"
+   ]
+  }
+ ],
+ "showSlices": false,
+ "showAxisLines": false,
+ "selectedLayer": {
+  "visible": false
+ },
+ "layout": "4panel"
 }
